@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Otto approve",
+    "description": "Fügt dem Zugriffsmodus-Menü der Sitzung Otto approve und unter Plugins eine Auswahl der Prüfroute hinzu. Vor jedem nativen oder bereits gestarteten internen PTC-Tool-Aufruf werden cwd, der erhaltene Gesprächs-/Tool-Verlauf sowie Tool-Schemata und -Argumente an den gewählten Prüf-Provider gesendet. Zugelassene Aufrufe laufen mit vollem Host-Zugriff. Bei ask erfordert eine Ablehnung Ihre Genehmigung; bei never oder aktiviertem Auto reject ist sie endgültig. Technische Fehler werden bis zu dreimal wiederholt, danach wird abgelehnt. Äußerer run_code-Transport und direkte Node-Seiteneffekte in PTC sind nicht abgedeckt.",
+    "detail": "docs/DETAIL.md"
+  }
+}

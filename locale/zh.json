@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Otto approve",
+    "description": "在会话访问模式菜单添加 Otto approve，并在「插件」页提供审查路由设置。每次原生或已启动的 PTC 内部工具调用前，会把 cwd、保留的会话/工具调用历史、工具 schema 与参数发送给所选审查 provider；放行的调用以完整宿主权限运行。ask 策略下拒绝需你批准；never 或开启「自动拒绝」时直接终局。技术失败最多重试 3 次后拒绝。外层 run_code 与 PTC 内直接 Node 副作用不在范围内。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

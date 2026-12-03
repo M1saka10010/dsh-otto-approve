@@ -1,0 +1,25 @@
+# Third-party provenance
+
+dsh-otto-approve includes modified software from:
+
+- Package: `@deepseek-ai/dsh-experimental-auto-review`
+- Upstream version: `0.2.2-rc.5`
+- Copyright: Copyright (c) 2026 DeepSeek
+- License: MIT; see [LICENSE](LICENSE)
+- Source: <https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/experimental/auto-review>
+
+The installed upstream `src/index.ts` and `src/locales.ts` are the behavioral compatibility anchor. The original MIT copyright and permission notice are retained in the license file.
+
+Local modifications, copyright (c) 2026 M1saka, include:
+
+- conversion of the integration to standalone ESM JavaScript;
+- local compatibility helpers for APIs that a profile plugin cannot import from the DSH workspace;
+- Otto-specific plugin identities, error codes, and display text;
+- selectable review provider, model, and reasoning effort with profile persistence;
+- the `/otto` command bridge and plugin-page controls;
+- bounded backoff retry for failed review requests;
+- the opt-in Auto reject behavior;
+- an additional subagent-origin check for direct-parent authorization;
+- original icon and text-free detail artwork.
+
+This notice documents provenance and does not replace or narrow the MIT license.

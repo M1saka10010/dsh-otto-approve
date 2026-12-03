@@ -1,0 +1,18 @@
+# dsh-otto-approve bundle patch: inserts the review integration into the
+# composed profile. Install the bundle with
+#   dsh plugin --profile <name> add <path-or-npm-name>
+# The integration publishes the fixed "auto" permission preset, so the shipped
+# @deepseek-ai/dsh-experimental-auto-review bundle must not be composed at the
+# same time: both register the same preset and the second registration throws.
+#
+# Pin the review route here, or let `/otto model` write it back through the
+# configuration editor. Omit the whole block to review with the session model.
+#   - id: otto-approve
+#     name: 'dsh-otto-approve'
+#     config:
+#       provider: example-provider
+#       model: example/review-model
+#       reasoningEffort: high
+- insert:
+    - id: otto-approve
+      name: 'dsh-otto-approve'

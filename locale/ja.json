@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Otto approve",
+    "description": "セッションのアクセスモードに Otto approve を追加し、Plugins ページでレビュールートを設定します。各ネイティブ呼び出しと開始済み PTC 内部呼び出しの前に、cwd、保持された会話・ツール呼び出し履歴、ツール schema と引数を選択したレビュー provider へ送信します。許可された呼び出しは完全なホスト権限で実行されます。ask では拒否時に承認を求め、never または Auto reject 有効時は最終拒否になります。技術的失敗は最大 3 回再試行後に拒否します。外側の run_code と PTC 内の直接 Node 副作用は対象外です。",
+    "detail": "docs/DETAIL.md"
+  }
+}

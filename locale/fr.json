@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Otto approve",
+    "description": "Ajoute Otto approve au menu du mode d’accès de la session et un sélecteur de route de révision dans Plugins. Avant chaque appel natif ou appel PTC interne démarré, envoie le cwd, l’historique conservé des conversations et appels d’outils, ainsi que les schémas et arguments des outils au fournisseur de révision choisi. Les appels autorisés s’exécutent avec un accès complet à l’hôte. Avec ask, un refus demande votre approbation ; avec never ou Auto reject activé, il est définitif. Les échecs techniques sont retentés trois fois au maximum avant refus. Le run_code externe et les effets Node directs dans PTC ne sont pas couverts.",
+    "detail": "docs/DETAIL.md"
+  }
+}

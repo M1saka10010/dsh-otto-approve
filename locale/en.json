@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Otto approve",
+    "description": "Adds Otto approve to the session access-mode menu and a review-route picker under Plugins. Before each native or started PTC inner tool call, it sends cwd, retained conversation/tool-call history, and tool schemas/arguments to the selected review provider; allowed calls run with full host access. Under ask, denials require your approval; under never or with Auto reject on, they are final. Technical failures retry up to three times before denying. The outer run_code transport and direct Node effects in PTC are not covered.",
+    "detail": "docs/DETAIL.md"
+  }
+}

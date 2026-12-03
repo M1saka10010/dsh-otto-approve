@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <rect x="1" y="1" width="638" height="298" rx="25" fill="#F4F6FB" stroke="#DCE2EE" stroke-width="2"/>
+  <path d="M210 150H270" stroke="#8A96AB" stroke-width="6" stroke-linecap="round"/>
+  <path d="m258 138 14 12-14 12" stroke="#8A96AB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M370 139C398 139 404 95 438 95" stroke="#35A784" stroke-width="6" stroke-linecap="round"/>
+  <path d="m426 83 14 12-14 12" stroke="#35A784" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M370 161C398 161 404 205 438 205" stroke="#D46A75" stroke-width="6" stroke-linecap="round"/>
+  <path d="m426 193 14 12-14 12" stroke="#D46A75" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="75" width="170" height="150" rx="22" fill="#FFFFFF" stroke="#CCD5E4" stroke-width="2"/>
+  <circle cx="69" cy="106" r="9" fill="#DCE7FA"/>
+  <rect x="88" y="100" width="86" height="12" rx="6" fill="#B8C4D6"/>
+  <rect x="58" y="132" width="134" height="28" rx="10" fill="#E8F0FF" stroke="#7B9CE8" stroke-width="2"/>
+  <circle cx="75" cy="146" r="5" fill="#537FD6"/>
+  <rect x="89" y="141" width="72" height="10" rx="5" fill="#7991B5"/>
+  <path d="m168 145 4 4 8-9" stroke="#537FD6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="69" cy="184" r="5" fill="#C3CEDD"/>
+  <rect x="84" y="179" width="77" height="10" rx="5" fill="#C3CEDD"/>
+  <rect x="58" y="205" width="54" height="6" rx="3" fill="#E1E6EF"/>
+  <path d="M320 82 366 99v37c0 31-17 56-46 70-29-14-46-39-46-70V99l46-17Z" fill="url(#otto-preview-shield)"/>
+  <path d="M320 95 353 107v29c0 24-12 43-33 55-21-12-33-31-33-55v-29l33-12Z" fill="#FFFFFF" fill-opacity=".13"/>
+  <path d="m298 143 15 15 31-34" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="448" y="55" width="152" height="80" rx="20" fill="#FFFFFF" stroke="#BFDCCF" stroke-width="2"/>
+  <circle cx="484" cy="95" r="20" fill="#DDF4E9"/>
+  <path d="m474 95 7 7 14-16" stroke="#278B69" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="518" y="82" width="55" height="10" rx="5" fill="#9FC9B8"/>
+  <rect x="518" y="101" width="36" height="8" rx="4" fill="#D1E6DC"/>
+  <rect x="448" y="165" width="152" height="80" rx="20" fill="#FFFFFF" stroke="#E6C8CD" stroke-width="2"/>
+  <path d="m475 185 18 0 9 9v18l-9 9h-18l-9-9v-18l9-9Z" transform="translate(0 -8)" fill="#F9E4E7"/>
+  <path d="M476 195h18" stroke="#BD5967" stroke-width="5" stroke-linecap="round"/>
+  <rect x="518" y="192" width="55" height="10" rx="5" fill="#D8AAB1"/>
+  <rect x="518" y="211" width="36" height="8" rx="4" fill="#ECD6D9"/>
+  <defs>
+    <linearGradient id="otto-preview-shield" x1="286" y1="93" x2="357" y2="194" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#42BBA5"/>
+      <stop offset="1" stop-color="#5278DD"/>
+    </linearGradient>
+  </defs>
+</svg>

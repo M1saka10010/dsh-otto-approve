@@ -1,0 +1,73 @@
+{
+  "name": "dsh-otto-approve",
+  "version": "0.9.0",
+  "description": "Per-tool LLM authorization review for the DeepSeek Harness Auto permission preset, with a selectable review model, reasoning effort, and automatic rejection. Derived from @deepseek-ai/dsh-experimental-auto-review 0.2.2-rc.5.",
+  "type": "module",
+  "license": "MIT",
+  "author": "M1saka",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/M1saka10010/dsh-otto-approve.git"
+  },
+  "homepage": "https://github.com/M1saka10010/dsh-otto-approve#readme",
+  "bugs": {
+    "url": "https://github.com/M1saka10010/dsh-otto-approve/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "permission",
+    "approval",
+    "auto-review"
+  ],
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
+  },
+  "scripts": {
+    "test": "node .dev/check.mjs",
+    "check": "node .dev/check.mjs"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    ".dev/check.mjs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "NOTICE",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

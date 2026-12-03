@@ -1,0 +1,68 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node:
+          - 22.19.0
+          - 24.21.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: false
+      - name: Check JavaScript syntax
+        run: |
+          for file in lib/*.js .dev/check.mjs; do
+            node --check "$file"
+          done
+      - name: Run offline regression checks
+        run: npm test
+      - name: Audit the publish manifest
+        shell: bash
+        run: |
+          npm pack --dry-run --json --ignore-scripts > pack.json
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict'
+          import { readFile } from 'node:fs/promises'
+
+          const [pack] = JSON.parse(await readFile('pack.json', 'utf8'))
+          const files = new Set(pack.files.map(entry => entry.path))
+          for (const required of [
+            '.dev/check.mjs',
+            'AGENTS.md',
+            'CHANGELOG.md',
+            'CONTRIBUTING.md',
+            'LICENSE',
+            'NOTICE',
+            'SECURITY.md',
+            'docs/preview.svg',
+            'icon.svg',
+            'lib/client.js',
+            'lib/index.js',
+            'lib/review-route.js',
+          ]) {
+            assert.ok(files.has(required), `missing published file: ${required}`)
+          }
+          for (const file of files) {
+            assert.ok(!/(?:^|\/)(?:\.env|.*\.(?:pem|key)|.*\.tgz)$/i.test(file), `unsafe published file: ${file}`)
+          }
+          const manifest = JSON.parse(await readFile('package.json', 'utf8'))
+          assert.equal(manifest.exports['./icon'], './icon.svg')
+          assert.ok(files.has('.dev/check.mjs'), 'published npm test entry must exist')
+          EOF
