@@ -25,7 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-          cache: false
       - name: Check JavaScript syntax
         run: |
           for file in lib/*.js .dev/check.mjs; do

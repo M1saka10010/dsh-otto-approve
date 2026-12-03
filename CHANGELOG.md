@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Removed the unsupported boolean `setup-node` cache input from CI; caching remains disabled by omission.
 - Kept `AbortSignal` mutable during deep request freezing, handled cyclic/frozen object graphs, and made unknown stream chunks fail closed.
 - Made route persistence transactional and serialized, reconciled reasoning effort across model changes, removed stale capability caching, and tightened command argument validation.
 - Aligned the picker with the real Session-list response, surfaced localized persistence warnings and catalog errors, prevented stale async commits, and made post-write retries read-only.
