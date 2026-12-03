@@ -41,5 +41,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Verification notes
 
-- The offline regression suite passed on the DSH-bundled Node.js 24.21.0 runtime. Syntax, JSON, SVG, YAML, local-link, newline, sensitive-data, and npm publish-manifest audits also completed; CI targets Node.js 22.19.0 and 24.21.0.
+- The offline regression suite passed on the DSH-bundled Node.js 24.21.0 runtime. Syntax, JSON, SVG, YAML, local-link, newline, sensitive-data, and npm publish-manifest audits also completed. [GitHub Actions run #4](https://github.com/M1saka10010/dsh-otto-approve/actions/runs/47029313382) passed both the Node.js 22.19.0 and 24.21.0 matrix jobs after the cache-input correction.
 - A static UI/UX expert review was completed and its should-fix findings were addressed. User-assisted live acceptance on 2026-12-03 passed for display, idempotent command writes, keyboard navigation, Chinese/English switching, approximately 390 px layout, and light/dark themes. See the [acceptance record](docs/ACCEPTANCE.md) for evidence and the remaining screen-reader, distinct-value persistence, exception, and security-matrix scope.

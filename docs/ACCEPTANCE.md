@@ -15,6 +15,7 @@ This is a release-candidate record, not a security certification. User-confirmed
 | Area | Result | Evidence |
 |---|---|---|
 | Offline regression suite | Pass | `npm test` and the same suite under DSH-bundled Node.js 24.21.0 completed successfully. |
+| Hosted CI | Pass, GitHub observed | [check run #4](https://github.com/M1saka10010/dsh-otto-approve/actions/runs/47029313382) passed the Node.js 22.19.0 and 24.21.0 setup, syntax, regression, and publish-manifest jobs on commit `81c53e8`. |
 | Publish manifest | Pass | `npm pack --dry-run --json --ignore-scripts` completed; the package audit included all runtime, policy, locale, test, and artwork files. |
 | Plugin composition | Pass by user confirmation | Otto approve was enabled and the official auto-review bundle was disabled. |
 | Direct-parent read probe | Pass, tool observed | A subagent performed a read-only request for [package.json](../package.json); the read succeeded and returned the expected package name and version without an Otto approve denial. |
@@ -34,6 +35,5 @@ No user setting was intentionally left changed by the acceptance probes. The mod
 - Changes between distinct model, effort, or Auto reject values followed by a restart. Live writes were deliberately idempotent; distinct-value persistence remains a manual isolated-profile check.
 - Live no-session, transport-failure, Retry, rejected-write, and missing-editor feedback. These paths have offline coverage only.
 - Automated browser control, screenshots, console inspection, and live Client-slot inspection; none were available in this session.
-- Hosted CI execution. The workflow was validated locally but was not run on GitHub.
 
 Before a stable release claim, run the remaining security and failure-path checks in an isolated test profile, record actual versions and outcomes, and keep the offline verification boundary explicit.
