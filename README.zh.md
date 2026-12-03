@@ -7,11 +7,16 @@ kind: "package-bundle"
 
 [English](README.md) | 中文
 
+[![CI](https://github.com/M1saka10010/dsh-otto-approve/actions/workflows/check.yml/badge.svg)](https://github.com/M1saka10010/dsh-otto-approve/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 ## 概要
 
 Otto approve 是派生自 `@deepseek-ai/dsh-experimental-auto-review` 0.2.2-rc.5 的独立 DeepSeek Harness profile 插件。它持有 `auto` 权限模式：会话选中该模式时，每次原生工具调用和每次已启动的 PTC 内部调用，都会在工具体执行前接受审查。
 
 审查默认跟随会话模型，也可以固定其他 provider、模型与思考深度，或选择自动执行审查器的拒绝决定。放行的调用会以**完整宿主权限立即执行，之后不再确认**。本插件不是沙箱；模型放行并不意味着原本的调用就变得安全。
+
+![Otto approve 权限审查示意图](docs/preview.svg)
 
 ## 安全与数据发送披露
 
@@ -33,12 +38,16 @@ Otto 没有独立服务器。实际网络传输、provider 侧留存和计费都
 
 Otto approve 和随附的 `@deepseek-ai/dsh-experimental-auto-review` bundle 都注册固定的 `auto` 模式，二者不能同时参与组合。请先停用或移除官方 bundle；同时装载会让后注册方抛出 `permission: preset "auto" is already registered`。
 
+兼容范围：DSH `>=0.2.2-rc.5 <0.3.0`。克隆仓库后执行以下命令；如果使用的不是 `desktop` profile，请替换为你的 profile 名称：
+
 ```sh
+git clone https://github.com/M1saka10010/dsh-otto-approve.git
+cd dsh-otto-approve
 dsh plugin --profile desktop remove @deepseek-ai/dsh-experimental-auto-review
-dsh plugin --profile desktop add /绝对路径/dsh-otto-approve
+dsh plugin --profile desktop add .
 ```
 
-也可以通过 **Plugins** > **Add plugin** 安装目录。安装后，在输入框的访问模式菜单选择 `Otto approve`，或执行 `/permission auto`。该模式按会话选择。
+也可以通过 **Plugins** > **Add plugin** 选择刚克隆的目录。安装后，在输入框的访问模式菜单选择 `Otto approve`，或执行 `/permission auto`。该模式按会话选择。
 
 ## 配置审查器
 
@@ -117,7 +126,7 @@ dsh plugin --profile desktop add /绝对路径/dsh-otto-approve
 node .dev/check.mjs
 ```
 
-这些检查属于 smoke/regression 检查，不能替代上游工作区 testkit 或真实 DSH 集成测试。修改规则和人工验证清单见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全模型与私密报告方式见 [SECURITY.md](SECURITY.md)，发布记录见 [CHANGELOG.md](CHANGELOG.md)。
+这些检查属于 smoke/regression 检查，不能替代上游工作区 testkit 或真实 DSH 集成测试。修改规则和人工验证清单见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全模型与私密报告方式见 [SECURITY.md](SECURITY.md)，发布记录见 [CHANGELOG.md](CHANGELOG.md)。可复现的非安全缺陷请提交到 [GitHub Issues](https://github.com/M1saka10010/dsh-otto-approve/issues)；不要在那里公开未披露漏洞。
 
 2026-12-03 已完成用户协助的实机验收：插件卡片、图标、详情插图、三个菜单、幂等保存、键盘焦点、中英文切换、390 px 窄屏及明暗主题均通过。屏幕阅读器、不同取值后的重启持久化及异常/安全矩阵仍未完成实机验证；证据来源和剩余范围见[验收记录](docs/ACCEPTANCE.md)。
 

@@ -7,11 +7,16 @@ kind: "package-bundle"
 
 English | [中文](README.zh.md)
 
+[![CI](https://github.com/M1saka10010/dsh-otto-approve/actions/workflows/check.yml/badge.svg)](https://github.com/M1saka10010/dsh-otto-approve/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 ## Summary
 
 Otto approve is a standalone DeepSeek Harness profile plugin derived from `@deepseek-ai/dsh-experimental-auto-review` 0.2.2-rc.5. It owns the `auto` permission preset: while a session uses that preset, every native tool call and every started PTC inner call is reviewed before its body runs.
 
 The reviewer follows the session model by default. You can pin another provider, model, and reasoning effort, or enable automatic rejection of reviewer denials. Allowed calls execute with **full host access and no later confirmation**. This plugin is not a sandbox and does not make an unsafe call safe merely because a model allowed it.
+
+![Otto approve permission review illustration](docs/preview.svg)
 
 ## Security and data disclosure
 
@@ -33,12 +38,16 @@ A review normally adds one model request per covered call. A failed request is r
 
 Otto approve and the shipped `@deepseek-ai/dsh-experimental-auto-review` bundle both register the fixed `auto` preset. Do not compose them together; disable or remove the official bundle first. Loading both makes the later registration fail with `permission: preset "auto" is already registered`.
 
+Compatibility: DSH `>=0.2.2-rc.5 <0.3.0`. Clone the repository, replace `desktop` with your profile name if needed, then install the directory:
+
 ```sh
+git clone https://github.com/M1saka10010/dsh-otto-approve.git
+cd dsh-otto-approve
 dsh plugin --profile desktop remove @deepseek-ai/dsh-experimental-auto-review
-dsh plugin --profile desktop add /absolute/path/to/dsh-otto-approve
+dsh plugin --profile desktop add .
 ```
 
-You can also install the directory through **Plugins** > **Add plugin**. After installation, select `Otto approve` in the composer's access-mode menu or run `/permission auto`. The preset selection is per session.
+You can also choose the cloned directory through **Plugins** > **Add plugin**. After installation, select `Otto approve` in the composer's access-mode menu or run `/permission auto`. The preset selection is per session.
 
 ## Configure the reviewer
 
@@ -117,7 +126,7 @@ Run the offline checks on a supported Node.js version:
 node .dev/check.mjs
 ```
 
-These are smoke and regression checks, not a substitute for the upstream workspace testkit or real DSH integration testing. See [CONTRIBUTING.md](CONTRIBUTING.md) for change rules and the manual verification checklist, [SECURITY.md](SECURITY.md) for the security model and private reporting, and [CHANGELOG.md](CHANGELOG.md) for release notes.
+These are smoke and regression checks, not a substitute for the upstream workspace testkit or real DSH integration testing. See [CONTRIBUTING.md](CONTRIBUTING.md) for change rules and the manual verification checklist, [SECURITY.md](SECURITY.md) for the security model and private reporting, and [CHANGELOG.md](CHANGELOG.md) for release notes. Use [GitHub Issues](https://github.com/M1saka10010/dsh-otto-approve/issues) for reproducible non-security defects; never post undisclosed vulnerabilities there.
 
 User-assisted live acceptance on 2026-12-03 passed for the plugin card, icon, detail artwork, three menus, idempotent writes, keyboard focus, Chinese/English switching, approximately 390 px layout, and light/dark themes. Screen readers, distinct-value persistence across restart, and the exception/security matrix remain unverified live; see the [acceptance record](docs/ACCEPTANCE.md) for evidence sources and remaining scope.
 
