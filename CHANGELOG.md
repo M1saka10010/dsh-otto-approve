@@ -36,7 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Documented full-host execution for allowed calls, exact denial behavior, review data sent to providers, retry cost, configuration persistence, and PTC exclusions.
 - Clarified that offline checks are not a substitute for DSH integration tests or browser verification.
-- Added repository and CI links, preview artwork, clone-based installation, and issue-reporting guidance to both READMEs.
+- Added repository and CI links, preview artwork, direct GitHub installation, development setup, and issue-reporting guidance to both READMEs.
 
 ### Verification notes
 

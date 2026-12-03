@@ -38,16 +38,18 @@ Otto 没有独立服务器。实际网络传输、provider 侧留存和计费都
 
 Otto approve 和随附的 `@deepseek-ai/dsh-experimental-auto-review` bundle 都注册固定的 `auto` 模式，二者不能同时参与组合。请先停用或移除官方 bundle；同时装载会让后注册方抛出 `permission: preset "auto" is already registered`。
 
-兼容范围：DSH `>=0.2.2-rc.5 <0.3.0`。克隆仓库后执行以下命令；如果使用的不是 `desktop` profile，请替换为你的 profile 名称：
+兼容范围：DSH `>=0.2.2-rc.5 <0.3.0`。
 
-```sh
-git clone https://github.com/M1saka10010/dsh-otto-approve.git
-cd dsh-otto-approve
-dsh plugin --profile desktop remove @deepseek-ai/dsh-experimental-auto-review
-dsh plugin --profile desktop add .
-```
+1. 打开 **Plugins**，如果官方 auto-review 已启用，先将其停用。
+2. 选择 **Add plugin**，粘贴下面的仓库地址，再按页面提示检查、安装并启用：
 
-也可以通过 **Plugins** > **Add plugin** 选择刚克隆的目录。安装后，在输入框的访问模式菜单选择 `Otto approve`，或执行 `/permission auto`。该模式按会话选择。
+   ```text
+   https://github.com/M1saka10010/dsh-otto-approve.git
+   ```
+
+3. 在输入框的访问模式菜单选择 `Otto approve`，或执行 `/permission auto`。该模式按会话选择。
+
+对应的 CLI 命令是 `dsh plugin --profile desktop add https://github.com/M1saka10010/dsh-otto-approve.git`；如使用其他 profile，请替换 `desktop`。
 
 ## 配置审查器
 
@@ -120,10 +122,12 @@ dsh plugin --profile desktop add .
 
 ## 开发与验证
 
-在受支持的 Node.js 版本上运行离线检查：
+开发调试时再克隆仓库，并在受支持的 Node.js 版本上运行离线检查：
 
 ```sh
-node .dev/check.mjs
+git clone https://github.com/M1saka10010/dsh-otto-approve.git
+cd dsh-otto-approve
+npm test
 ```
 
 这些检查属于 smoke/regression 检查，不能替代上游工作区 testkit 或真实 DSH 集成测试。修改规则和人工验证清单见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全模型与私密报告方式见 [SECURITY.md](SECURITY.md)，发布记录见 [CHANGELOG.md](CHANGELOG.md)。可复现的非安全缺陷请提交到 [GitHub Issues](https://github.com/M1saka10010/dsh-otto-approve/issues)；不要在那里公开未披露漏洞。

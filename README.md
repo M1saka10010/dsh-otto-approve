@@ -38,16 +38,18 @@ A review normally adds one model request per covered call. A failed request is r
 
 Otto approve and the shipped `@deepseek-ai/dsh-experimental-auto-review` bundle both register the fixed `auto` preset. Do not compose them together; disable or remove the official bundle first. Loading both makes the later registration fail with `permission: preset "auto" is already registered`.
 
-Compatibility: DSH `>=0.2.2-rc.5 <0.3.0`. Clone the repository, replace `desktop` with your profile name if needed, then install the directory:
+Compatibility: DSH `>=0.2.2-rc.5 <0.3.0`.
 
-```sh
-git clone https://github.com/M1saka10010/dsh-otto-approve.git
-cd dsh-otto-approve
-dsh plugin --profile desktop remove @deepseek-ai/dsh-experimental-auto-review
-dsh plugin --profile desktop add .
-```
+1. Open **Plugins** and disable the official auto-review bundle if it is enabled.
+2. Choose **Add plugin** and paste the repository URL, then follow the check, install, and enable prompts:
 
-You can also choose the cloned directory through **Plugins** > **Add plugin**. After installation, select `Otto approve` in the composer's access-mode menu or run `/permission auto`. The preset selection is per session.
+   ```text
+   https://github.com/M1saka10010/dsh-otto-approve.git
+   ```
+
+3. Select `Otto approve` in the composer's access-mode menu or run `/permission auto`. The preset selection is per session.
+
+The CLI equivalent is `dsh plugin --profile desktop add https://github.com/M1saka10010/dsh-otto-approve.git`; replace `desktop` with your profile name as needed.
 
 ## Configure the reviewer
 
@@ -120,10 +122,12 @@ Keep the `apply()` lifecycle together: the pre-execute listener, `registerAuto` 
 
 ## Development and verification
 
-Run the offline checks on a supported Node.js version:
+For development, clone the repository and run the offline checks on a supported Node.js version:
 
 ```sh
-node .dev/check.mjs
+git clone https://github.com/M1saka10010/dsh-otto-approve.git
+cd dsh-otto-approve
+npm test
 ```
 
 These are smoke and regression checks, not a substitute for the upstream workspace testkit or real DSH integration testing. See [CONTRIBUTING.md](CONTRIBUTING.md) for change rules and the manual verification checklist, [SECURITY.md](SECURITY.md) for the security model and private reporting, and [CHANGELOG.md](CHANGELOG.md) for release notes. Use [GitHub Issues](https://github.com/M1saka10010/dsh-otto-approve/issues) for reproducible non-security defects; never post undisclosed vulnerabilities there.
